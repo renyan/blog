@@ -70,14 +70,25 @@ jekyll-spaceship:
     - table-processor
     - mathjax-processor
     - plantuml-processor
+    - mermaid-processor
   plantuml-processor:
     mode: default  # mode value 'pre-fetch' for fetching image at building stage
     css:
       class: plantuml
     syntax:
-      code: 'plantuml!'
+      code: 'plantuml'
       custom: ['@startuml', '@enduml']
-    src: http://www.plantuml.com/plantuml/svg/
+    src: https://www.plantuml.com/plantuml/svg/
+  mermaid-processor:
+    mode: default  # mode value 'pre-fetch' for fetching image at building stage
+    css:
+      class: mermaid
+    syntax:
+      code: 'mermaid'
+      custom: ['@startmermaid', '@endmermaid']
+    config:
+      theme: dark
+    src: https://mermaid.ink/svg/
 
 
 #social comments
