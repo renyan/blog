@@ -27,6 +27,9 @@ url: "http://blog.renyan.org" # the base hostname & protocol for your site, e.g.
 # github_username:  renyan
 show_excerpts: true # set to true to show excerpts on the homepage
 
+paginate: 10
+paginate_path: "/page:num/"
+
 #theme config
 
 minima:
@@ -36,10 +39,12 @@ minima:
     github:  renyan
 
 header_pages:
-  - index.md
+  - index.html
   - about.md
 
 toc:
+  min_level: 2
+  max_level: 3
   ordered_list: false
   # no_toc_section_class: exclude
 
@@ -48,6 +53,7 @@ markdown: kramdown
 theme: minima
 plugins:
   - jekyll-feed
+  - jekyll-paginate
   - jekyll-seo-tag
   - jekyll-spaceship
   - jekyll-toc

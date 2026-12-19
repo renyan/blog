@@ -9,7 +9,7 @@ layout: default
 
   {{ content }}
 
-  {% if site.paginate %}
+  {% if paginator %}
     {% assign posts = paginator.posts %}
   {% else %}
     {% assign posts = site.posts %}
@@ -37,22 +37,31 @@ layout: default
       {%- endfor -%}
     </ul>
 
-    {% if site.paginate %}
-      <div class="pager">
-        <ul class="pagination">
+    {% if paginator and paginator.total_pages > 1 %}
+      <nav class="pagination" aria-label="Post pagination">
         {%- if paginator.previous_page %}
-          <li><a href="{{ paginator.previous_page_path | relative_url }}" class="previous-page">{{ paginator.previous_page }}</a></li>
+          <a class="pagination-item pagination-prev" href="{{ paginator.previous_page_path | relative_url }}" rel="prev">← Previous</a>
         {%- else %}
-          <li><div class="pager-edge">•</div></li>
+          <span class="pagination-item pagination-prev is-disabled" aria-disabled="true">← Previous</span>
         {%- endif %}
-          <li><div class="current-page">{{ paginator.page }}</div></li>
+
+        {%- for p in (1..paginator.total_pages) %}
+          {%- if p == paginator.page %}
+            <span class="pagination-item is-current" aria-current="page">{{ p }}</span>
+          {%- elsif p == 1 %}
+            <a class="pagination-item" href="{{ '/' | relative_url }}">{{ p }}</a>
+          {%- else %}
+            <a class="pagination-item" href="{{ site.paginate_path | replace: ':num', p | relative_url }}">{{ p }}</a>
+          {%- endif %}
+        {%- endfor %}
+
         {%- if paginator.next_page %}
-          <li><a href="{{ paginator.next_page_path | relative_url }}" class="next-page">{{ paginator.next_page }}</a></li>
+          <a class="pagination-item pagination-next" href="{{ paginator.next_page_path | relative_url }}" rel="next">Next →</a>
         {%- else %}
-          <li><div class="pager-edge">•</div></li>
+          <span class="pagination-item pagination-next is-disabled" aria-disabled="true">Next →</span>
         {%- endif %}
-        </ul>
-      </div>
+      </nav>
+      <p class="pagination-info">Page {{ paginator.page }} of {{ paginator.total_pages }} · {{ paginator.total_posts }} posts</p>
     {%- endif %}
 
   {%- endif -%}
