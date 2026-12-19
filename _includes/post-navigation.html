@@ -1,0 +1,19 @@
+<nav class="post-navigation" aria-label="Post navigation">
+  {%- if page.previous -%}
+    <a class="post-nav-item post-nav-prev" href="{{ page.previous.url | relative_url }}" rel="prev">
+      <span class="post-nav-label">← 上一篇</span>
+      <span class="post-nav-title">{{ page.previous.title | escape }}</span>
+    </a>
+  {%- else -%}
+    <span class="post-nav-item post-nav-prev is-empty" aria-hidden="true"></span>
+  {%- endif -%}
+
+  {%- if page.next -%}
+    <a class="post-nav-item post-nav-next" href="{{ page.next.url | relative_url }}" rel="next">
+      <span class="post-nav-label">下一篇 →</span>
+      <span class="post-nav-title">{{ page.next.title | escape }}</span>
+    </a>
+  {%- else -%}
+    <span class="post-nav-item post-nav-next is-empty" aria-hidden="true"></span>
+  {%- endif -%}
+</nav>

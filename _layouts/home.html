@@ -23,16 +23,26 @@ layout: default
     <ul class="post-list">
       {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
       {%- for post in posts -%}
-      <li>
-        <span class="post-meta">{{ post.date | date: date_format }}</span>
-        <h3>
+      <li class="post-item">
+        <div class="post-item-meta">
+          <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: date_format }}</time>
+          {%- assign post_category = post.categories | first -%}
+          {%- if post_category -%}
+            <span class="post-category">{{ post_category | escape }}</span>
+          {%- endif -%}
+        </div>
+        <h2 class="post-item-title">
           <a class="post-link" href="{{ post.url | relative_url }}">
             {{ post.title | escape }}
           </a>
-        </h3>
+        </h2>
         {%- if site.show_excerpts -%}
-          {{ post.excerpt }}
+          {%- assign post_excerpt = post | post_summary -%}
+          {%- if post_excerpt != "" -%}
+            <p class="post-excerpt">{{ post_excerpt | escape }}</p>
+          {%- endif -%}
         {%- endif -%}
+        <a class="post-read-more" href="{{ post.url | relative_url }}" aria-label="阅读全文：{{ post.title | escape }}">阅读全文 <span aria-hidden="true">→</span></a>
       </li>
       {%- endfor -%}
     </ul>
