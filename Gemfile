@@ -9,6 +9,8 @@ source "https://rubygems.org"
 # This will help ensure the proper Jekyll version is running.
 # Happy Jekylling!
 gem 'jekyll', '~> 4.2'
+# Liquid 4.0.4+ removes the taint API usage that Ruby 3.2 removed
+gem 'liquid', '~> 4.0', '>= 4.0.4'
 
 # This is the default theme for new Jekyll sites. You may change this to anything you like.
 gem 'minima', '~> 2.5', '>= 2.5.1'
